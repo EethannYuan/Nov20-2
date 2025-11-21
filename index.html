@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Geometry - Area Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .main-container {
+            width: 70%;
+            background-color: #ffffff;
+            padding: 5px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        section {
+            width: 65%;
+            background-color: #f9f9f9;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            margin: 20px auto;
+            padding: 5px;
+        }
+        
+        .go {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        p {
+            text-align: center;
+            color: #34495e;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+        }
+        
+        li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+            padding: 8px 15px;
+            border: 1px solid #3498db;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        div {
+            margin-bottom: 10px;
+        }
+        
+        label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+        }
+        
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            width: 150px;
+        }
+        
+        input[readonly] {
+            background-color: #ecf0f1;
+        }
+        
+        button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #27ae60;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: #bdc3c7;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1 id="top">Basic Geometry</h1>
+        <p>In this section, we are going to find the Area of some two-dimension shapes</p>
+        <p>You can click on any shape below:</p>
+        
+        <ul>
+            <li><a href="#circle">Circle</a></li>
+            <li><a href="#triangle">Triangle</a></li>
+            <li><a href="#square">Square</a></li>
+            <li><a href="#rectangle">Rectangle</a></li>
+        </ul>
+        
+        <!-- Circle Section -->
+        <section id="circle">
+            <h2>Circle Area</h2>
+            <div>
+                <label for="radius">Enter the value of the circle's radius:</label>
+                <input type="text" id="radius">
+            </div>
+            <div>
+                <label for="circle-area">Result:</label>
+                <input type="text" id="circle-area" readonly>
+            </div>
+            <button onclick="getCircleArea()">Calculate</button>
+            <div class="go">
+                <a href="#top">Go to Top</a>
+            </div>
+        </section>
+        
+        <!-- Triangle Section -->
+        <section id="triangle">
+            <h2>Triangle Area</h2>
+            <div>
+                <label for="base">Enter the value of the triangle's base:</label>
+                <input type="text" id="base">
+            </div>
+            <div>
+                <label for="height">Enter the value of the triangle's vertical height:</label>
+                <input type="text" id="height">
+            </div>
+            <div>
+                <label for="triangle-area">Result:</label>
+                <input type="text" id="triangle-area" readonly>
+            </div>
+            <button onclick="getTriangleArea()">Calculate</button>
+            <div class="go">
+                <a href="#top">Go to Top</a>
+            </div>
+        </section>
+        
+        <!-- Square Section -->
+        <section id="square">
+            <h2>Square Area</h2>
+            <div>
+                <label for="side">Enter the value of the square's side:</label>
+                <input type="text" id="side">
+            </div>
+            <div>
+                <label for="square-area">Result:</label>
+                <input type="text" id="square-area" readonly>
+            </div>
+            <button onclick="getSquareArea()">Calculate</button>
+            <div class="go">
+                <a href="#top">Go to Top</a>
+            </div>
+        </section>
+        
+        <!-- Rectangle Section -->
+        <section id="rectangle">
+            <h2>Rectangle Area</h2>
+            <div>
+                <label for="width">Enter the value of the rectangle's width:</label>
+                <input type="text" id="width">
+            </div>
+            <div>
+                <label for="rect-height">Enter the value of the rectangle's height:</label>
+                <input type="text" id="rect-height">
+            </div>
+            <div>
+                <label for="rectangle-area">Result:</label>
+                <input type="text" id="rectangle-area" readonly>
+            </div>
+            <button onclick="getRectangleArea()">Calculate</button>
+            <div class="go">
+                <a href="#top">Go to Top</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function getCircleArea() {
+            // Get the radius value and trim whitespace
+            let radiusInput = document.getElementById("radius").value.trim();
+            
+            // Convert to number
+            let radius = parseFloat(radiusInput);
+            
+            // Check if input is valid
+            if (isNaN(radius) || radius <= 0) {
+                alert("Please enter a valid positive number for the radius.");
+                return;
+            }
+            
+            // Calculate area: π × r²
+            let area = Math.PI * radius * radius;
+            
+            // Display result with 2 decimal places
+            document.getElementById("circle-area").value = area.toFixed(2);
+        }
+        
+        function getTriangleArea() {
+            // Get the base and height values and trim whitespace
+            let baseInput = document.getElementById("base").value.trim();
+            let heightInput = document.getElementById("height").value.trim();
+            
+            // Convert to numbers
+            let base = parseFloat(baseInput);
+            let height = parseFloat(heightInput);
+            
+            // Check if inputs are valid
+            if (isNaN(base) || base <= 0 || isNaN(height) || height <= 0) {
+                alert("Please enter valid positive numbers for base and height.");
+                return;
+            }
+            
+            // Calculate area: ½ × base × height
+            let area = 0.5 * base * height;
+            
+            // Display result with 2 decimal places
+            document.getElementById("triangle-area").value = area.toFixed(2);
+        }
+        
+        function getSquareArea() {
+            // Get the side value and trim whitespace
+            let sideInput = document.getElementById("side").value.trim();
+            
+            // Convert to number
+            let side = parseFloat(sideInput);
+            
+            // Check if input is valid
+            if (isNaN(side) || side <= 0) {
+                alert("Please enter a valid positive number for the side length.");
+                return;
+            }
+            
+            // Calculate area: side × side
+            let area = side * side;
+            
+            // Display result with 2 decimal places
+            document.getElementById("square-area").value = area.toFixed(2);
+        }
+        
+        function getRectangleArea() {
+            // Get the width and height values and trim whitespace
+            let widthInput = document.getElementById("width").value.trim();
+            let heightInput = document.getElementById("rect-height").value.trim();
+            
+            // Convert to numbers
+            let width = parseFloat(widthInput);
+            let height = parseFloat(heightInput);
+            
+            // Check if inputs are valid
+            if (isNaN(width) || width <= 0 || isNaN(height) || height <= 0) {
+                alert("Please enter valid positive numbers for width and height.");
+                return;
+            }
+            
+            // Calculate area: width × height
+            let area = width * height;
+            
+            // Display result with 2 decimal places
+            document.getElementById("rectangle-area").value = area.toFixed(2);
+        }
+    </script>
+</body>
+</html>
